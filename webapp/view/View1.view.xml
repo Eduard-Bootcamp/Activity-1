@@ -1,6 +1,66 @@
-<mvc:View controllerName="activity1.controller.View1"
+<mvc:View 
+    controllerName="activity1.controller.View1"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
+    xmlns="sap.m"
+	
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core" >
     <Page id="page" title="{i18n>title}">
+		<content>
+			<VBox class="sapUiSmallMargin" >
+				<f:SimpleForm 
+					id="SimpleFormToolbar"
+					editable="true"
+					layout="ResponsiveGridLayout"
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false"
+					ariaLabelledBy="Title1"
+					model="formData">
+						<f:content>
+							<Label text="Name" />
+							<Input value="{formData>/SupplierName}" />
+							<Label text="Street/No." />
+							<Input value="{formData>/Street}" />
+							<Input value="{formData>/HouseNumber}">
+								<layoutData>
+									<l:GridData span="XL2 L1 M3 S4" />
+								</layoutData>
+							</Input>
+							<Label text="ZIP Code/City" />
+							<Input value="{formData>/ZIPCode}">
+								<layoutData>
+									<l:GridData span="XL2 L1 M3 S4" />
+								</layoutData>
+							</Input>
+							<Input value="{formData>/City}" />
+							<Label text="Country" />
+							<Select id="country" selectedKey="{formData>/Country}">
+								<items>
+									<core:Item text="England" key="England"/>
+									<core:Item text="Germany" key="Germany"/>
+									<core:Item text="USA" key="USA"/>
+								</items>
+							</Select>							
+						</f:content>
+				</f:SimpleForm>
+				<HBox justifyContent="End" class="sapUiSmallMarginTop">
+					<Button text="Save" type="Accept" width="100%"/>
+
+					<Button text="Clear" type="Reject" width="100%" press="onClear"/>					
+				</HBox>
+			</VBox>
+		</content>
     </Page>
 </mvc:View>
